@@ -1,0 +1,169 @@
+/* --- Загальні стилі та налаштування --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Світлий фон для всієї сторінки */
+    line-height: 1.6;
+}
+
+/* Коментар: Використовуємо Flexbox для створення макета з двох колонок */
+.resume-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Дозволяє колонкам стати одна під одною на малих екранах */
+    max-width: 1100px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden; /* Щоб внутрішні елементи не виходили за межі заокруглення */
+}
+
+/* --- Стилі для Бічної Панелі (Ліва колонка) --- */
+.sidebar {
+    /* Коментар: Використовуємо flex-basis для базової ширини і flex-grow/shrink */
+    flex: 1 0 300px; /* Базова ширина 300px, може рости і стискатися */
+    background-color: #004a7c; /* Темно-синій колір, як на макеті */
+    color: #ffffff;
+    padding: 30px;
+    box-sizing: border-box; /* Враховуємо padding у ширину */
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 20px;
+    background-color: #003b62; /* Трохи темніший синій для заголовка */
+    margin: -30px -30px 30px -30px; /* Розтягуємо на всю ширину */
+}
+
+.sidebar-header h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+.sidebar-section {
+    margin-bottom: 25px;
+}
+
+.sidebar-section h2 {
+    font-size: 1.4em;
+    border-bottom: 2px solid #006ab1; /* Світліший синій для підкреслення */
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Списки у бічній панелі */
+.sidebar-section ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-section ul li {
+    margin-bottom: 8px;
+}
+
+/* Список контактів з іконками */
+.contact-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.contact-list i {
+    width: 25px; /* Фіксована ширина для іконки */
+    margin-right: 10px;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/* Окремі стилі для списку навичок (як теги) */
+.skills-list li {
+    background-color: #ffffff;
+    color: #004a7c;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block; /* Робимо теги в один рядок */
+    margin-right: 8px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* --- Стилі для Основного Вмісту (Права колонка) --- */
+.main-content {
+    /* Коментар: flex: 2 означає, що ця колонка буде вдвічі ширша за бічну */
+    flex: 2 0 600px; /* Базова ширина 600px */
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.main-section {
+    margin-bottom: 30px;
+}
+
+.main-section h2 {
+    font-size: 1.8em;
+    color: #004a7c;
+    border-bottom: 3px solid #f0f2f5; /* Світла лінія-розділювач */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Стилі для опису роботи/освіти */
+.job-item, .education-item {
+    margin-bottom: 25px;
+}
+
+.job-item h3, .education-item h3 {
+    font-size: 1.4em;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.job-item .company, .education-item p {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #555;
+    margin: 0 0 5px 0;
+}
+
+.job-item .date, .education-item .date {
+    color: #777;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.job-item ul {
+    padding-left: 20px; /* Відступ для маркерів списку */
+}
+
+.job-item ul li {
+    margin-bottom: 8px;
+}
+
+
+/* --- АДАПТИВНІСТЬ (Вимога №8) --- 
+  Коментар: Для екранів шириною 768px або менше (планшети та мобільні),
+  ми робимо так, щоб колонки стали одна під одною (flex-direction: column).
+*/
+@media (max-width: 768px) {
+    .resume-wrapper {
+        flex-direction: column; /* Ставимо колонки вертикально */
+        margin: 10px;
+        width: auto;
+    }
+
+    .sidebar, .main-content {
+        /* Скидаємо налаштування flex, щоб вони займали повну ширину */
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .sidebar-header {
+        margin: -30px -30px 20px -30px;
+    }
+}
